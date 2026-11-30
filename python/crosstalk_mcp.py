@@ -616,11 +616,11 @@ def _rooms() -> list[dict[str, Any]]:
 
 
 # ----- room registry / management -----
-_ROOM_NAME_RE = re.compile(r"^[a-z0-9_-]{1,64}$")
+_ROOM_NAME_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
 
 
 def _valid_room_name(name: Any) -> bool:
-    """Room names are 1-64 chars of lowercase letters, digits, '-' or '_'."""
+    """Room names are 1-64 chars of letters, digits, '-' or '_'."""
     return isinstance(name, str) and _ROOM_NAME_RE.fullmatch(name) is not None
 
 

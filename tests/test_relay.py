@@ -569,9 +569,16 @@ def test_create_room_registers_empty_room(db_isolation):
 
 
 def test_create_room_invalid_name(db_isolation):
-    """Names must be 1-64 chars of [a-z0-9_-]."""
-    for bad in ["", "UPPER", "has space", "x" * 65, "no/slash", "dot.name", None, 123]:
+    """Names must be 1-64 chars of [a-zA-Z0-9_-]."""
+    for bad in ["", "has space", "x" * 65, "no/slash", "dot.name", None, 123]:
         assert crosstalk_mcp._create_room(bad).get("error") == "invalid_name"
+
+
+def test_create_room_accepts_uppercase_and_mixed_case(db_isolation):
+    """Room names may contain uppercase letters and mixed case."""
+    _clear_live_state()
+    assert crosstalk_mcp._create_room("UPPER")["status"] == "created"
+    assert crosstalk_mcp._create_room("MixedCase-1")["status"] == "created"
 
 
 def test_create_room_duplicate_is_conflict(db_isolation):
@@ -818,7 +825,7 @@ def test_rest_room_management(db_isolation):
     # PATCH errors: missing source 404, invalid new name 400, conflict 409
     assert client.patch("/api/rooms/nope", json={"new_name": "x"}).status_code == 404
     assert client.patch("/api/rooms/rest_ch2",
-                        json={"new_name": "BAD"}).status_code == 400
+                        json={"new_name": "BAD NAME"}).status_code == 400
     crosstalk_mcp._create_room("other")
     resp = client.patch("/api/rooms/rest_ch2", json={"new_name": "other"})
     assert resp.status_code == 409
