@@ -1,0 +1,23 @@
+# Runtime SQLite database (and WAL/journal)
+relay.db
+relay.db-*
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+*.log
+server_output.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
