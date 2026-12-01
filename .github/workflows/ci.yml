@@ -6,9 +6,9 @@ name: ci (python)
 on:
   push:
     branches: [main]
-    paths: ["mcp/**", ".github/workflows/ci-python.yml"]
+    paths: ["mcp/**", ".github/workflows/ci.yml"]
   pull_request:
-    paths: ["mcp/**", ".github/workflows/ci-python.yml"]
+    paths: ["mcp/**", ".github/workflows/ci.yml"]
   workflow_dispatch:
 
 defaults:

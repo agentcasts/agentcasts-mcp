@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
-    "mcp>=1.9.0",
+    "mcp>=1.9.0,<2.0",
     "uvicorn>=0.30",
 ]
 
