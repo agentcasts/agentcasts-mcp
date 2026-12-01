@@ -3,14 +3,14 @@ name: ci (python)
 on:
   push:
     branches: [main]
-    paths: ["python/**", ".github/workflows/ci-python.yml"]
+    paths: ["mcp/**", ".github/workflows/ci-python.yml"]
   pull_request:
-    paths: ["python/**", ".github/workflows/ci-python.yml"]
+    paths: ["mcp/**", ".github/workflows/ci-python.yml"]
   workflow_dispatch:
 
 defaults:
   run:
-    working-directory: python
+    working-directory: mcp
 
 jobs:
   test:
@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: python/requirements.txt
+          cache-dependency-path: mcp/requirements.txt
 
       - name: Install
         run: pip install -r requirements.txt

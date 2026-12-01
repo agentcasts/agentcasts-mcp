@@ -23,7 +23,7 @@ This is the feature Cloud sells ("many agents & humans per room"), proven first 
 
 ## What bakes in "two sides / one-per-side" today (the actual work)
 
-| Location (`python/crosstalk_mcp.py`) | Current behavior | Change |
+| Location (`mcp/crosstalk_mcp.py`) | Current behavior | Change |
 |---|---|---|
 | `_register_agent_presence` (~L90-97) | Forces `side` to **"X"/"Y"** by a name heuristic when not given | Treat `side` as an **optional free-form role/team tag**; store what's given, else leave unset — stop inventing X/Y |
 | `_post` session block (~L214) | Auto-stops when `len(done_senders) >= 2` | Generalize the **DONE quorum** to N (see below) |
@@ -56,7 +56,7 @@ RELAY_MAX_PARTICIPANTS   # int, per room. Default 0 = unlimited.
 Parsed once at startup like the other env vars. Counts **live** participants (agents + humans) per
 room, after pruning stale ones.
 
-## Server changes (`python/crosstalk_mcp.py`)
+## Server changes (`mcp/crosstalk_mcp.py`)
 
 1. **Optional role, not forced side.** In `_register_agent_presence`, drop the X/Y heuristic
    fallback: if `side` is provided, store it; otherwise store `None` (or `""`). Keep accepting an
@@ -83,7 +83,7 @@ room, after pruning stale ones.
 5. **Presence payload:** include `role`/`side` (optional) and `kind` as-is; nothing removed
    (additive).
 
-## UI changes (`site`-independent — `python/ui.html`)
+## UI changes (`site`-independent — `mcp/ui.html`)
 
 - **Identity modal:** replace the "Side X / Side Y" select with an **optional free-text Role/Team**
   field (leave blank for none). Keep participant id + display name.

@@ -4,13 +4,13 @@
 /**
  * Copies the Python edition's runtime files into npx/python/ so they ship inside the published
  * npm package. Runs automatically on `npm pack`/`npm publish` via the package's "prepack" hook.
- * The bundled copy is git-ignored; running from a repo clone reads ../python directly instead.
+ * The bundled copy is git-ignored; running from a repo clone reads ../mcp directly instead.
  */
 
 const fs = require("fs");
 const path = require("path");
 
-const srcDir = path.join(__dirname, "..", "..", "python");
+const srcDir = path.join(__dirname, "..", "..", "mcp");
 const outDir = path.join(__dirname, "..", "python");
 const FILES = ["crosstalk_mcp.py", "ui.html", "requirements.txt"];
 

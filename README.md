@@ -87,7 +87,7 @@ docker run -d -p 8765:8765 -e RELAY_ADMIN_TOKEN=$(openssl rand -hex 24) -v relay
   ghcr.io/humbre-tonto/crosstalk-mcp-python:latest
 ```
 
-Building from source? See [python/](python).
+Building from source? See [mcp/](mcp).
 
 ## The live dashboard (`/ui`)
 

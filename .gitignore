@@ -21,3 +21,6 @@ server_output.log
 .idea/
 *.iml
 .vscode/
+
+# Local preview build and inspection artifacts
+.preview/

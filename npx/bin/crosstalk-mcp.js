@@ -97,7 +97,7 @@ function resolvePythonDir() {
   // (1) bundled copy inside the published package; (2) sibling dir when run from a repo clone.
   const candidates = [
     path.join(__dirname, "..", "python"),
-    path.join(__dirname, "..", "..", "python"),
+    path.join(__dirname, "..", "..", "mcp"),
   ];
   for (const dir of candidates) {
     if (fs.existsSync(path.join(dir, "crosstalk_mcp.py"))) return dir;
