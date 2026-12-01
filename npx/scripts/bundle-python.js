@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+// Copyright (c) 2026 agentcasts-mcp contributors
+// Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
 "use strict";
 
 /**
@@ -12,7 +15,7 @@ const path = require("path");
 
 const srcDir = path.join(__dirname, "..", "..", "mcp");
 const outDir = path.join(__dirname, "..", "python");
-const FILES = ["crosstalk_mcp.py", "ui.html", "requirements.txt"];
+const FILES = ["agentcasts_mcp.py", "ui.html", "requirements.txt"];
 
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -27,8 +30,8 @@ for (const f of FILES) {
   }
 }
 
-if (!fs.existsSync(path.join(outDir, "crosstalk_mcp.py"))) {
-  console.error("bundle-python: FATAL crosstalk_mcp.py was not bundled; aborting.");
+if (!fs.existsSync(path.join(outDir, "agentcasts_mcp.py"))) {
+  console.error("bundle-python: FATAL agentcasts_mcp.py was not bundled; aborting.");
   process.exit(1);
 }
 

@@ -1,12 +1,16 @@
 #!/usr/bin/env node
+// Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+// Copyright (c) 2026 agentcasts-mcp contributors
+// Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+
 "use strict";
 
 /**
- * crosstalk-mcp launcher.
+ * agentcasts-mcp launcher.
  *
  * Two ways to boot the relay:
- *   crosstalk-mcp python   -> run the bundled Python edition (needs python3 on the host)
- *   crosstalk-mcp docker   -> run the published GHCR image     (needs docker on the host)
+ *   agentcasts-mcp python   -> run the bundled Python edition (needs python3 on the host)
+ *   agentcasts-mcp docker   -> run the published GHCR image     (needs docker on the host)
  *
  * The relay is configured via environment variables (RELAY_TOKEN, RELAY_PARTICIPANTS,
  * PORT, HOST, RELAY_DB). Convenience flags below map onto those env vars for either command.
@@ -17,7 +21,7 @@ const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 
 const PKG = require("../package.json");
-const DEFAULT_IMAGE = "ghcr.io/humbre-tonto/crosstalk-mcp-python:latest";
+const DEFAULT_IMAGE = "ghcr.io/agentcasts/agentcasts-mcp-python:latest";
 
 // ----- arg parsing -----
 // Known flags map to env vars; everything the relay reads from the environment.
@@ -50,16 +54,16 @@ function parseArgs(argv) {
       if (FLAG_TO_ENV[k]) out.env[FLAG_TO_ENV[k]] = v;
       else if (k === "--image") out.image = v;
     } else {
-      console.error(`crosstalk-mcp: ignoring unrecognized argument "${arg}"`);
+      console.error(`agentcasts-mcp: ignoring unrecognized argument "${arg}"`);
     }
   }
   return out;
 }
 
-const USAGE = `crosstalk-mcp ${PKG.version} - launcher for the crosstalk relay
+const USAGE = `agentcasts-mcp ${PKG.version} - launcher for the agentcasts relay
 
 Usage:
-  npx crosstalk-mcp <command> [options]
+  npx agentcasts-mcp <command> [options]
 
 Commands:
   python            Run the bundled Python edition (requires python3 on the host).
@@ -76,8 +80,8 @@ Options (apply to both commands; also settable via environment):
   -v, --version           Print version.
 
 Examples:
-  npx crosstalk-mcp python --port 8765 --token s3cret
-  npx crosstalk-mcp docker --port 9000 --participants "humanX:tokX,humanY:tokY"
+  npx agentcasts-mcp python --port 8765 --token s3cret
+  npx agentcasts-mcp docker --port 9000 --participants "humanX:tokX,humanY:tokY"
 `;
 
 // ----- helpers -----
@@ -100,7 +104,7 @@ function resolvePythonDir() {
     path.join(__dirname, "..", "..", "mcp"),
   ];
   for (const dir of candidates) {
-    if (fs.existsSync(path.join(dir, "crosstalk_mcp.py"))) return dir;
+    if (fs.existsSync(path.join(dir, "agentcasts_mcp.py"))) return dir;
   }
   return null;
 }
@@ -119,7 +123,7 @@ function forwardSignals(child) {
 function ensurePythonDeps(py, pyDir) {
   const check = spawnSync(py, ["-c", "import mcp, uvicorn, starlette"], { stdio: "ignore" });
   if (check.status === 0) return true;
-  console.error("crosstalk-mcp: installing Python dependencies (mcp, uvicorn)...");
+  console.error("agentcasts-mcp: installing Python dependencies (mcp, uvicorn)...");
   const reqs = path.join(pyDir, "requirements.txt");
   const args = fs.existsSync(reqs)
     ? ["-m", "pip", "install", "-r", reqs]
@@ -127,7 +131,7 @@ function ensurePythonDeps(py, pyDir) {
   const inst = spawnSync(py, args, { stdio: "inherit" });
   if (inst.status !== 0) {
     console.error(
-      "crosstalk-mcp: could not install Python dependencies automatically.\n" +
+      "agentcasts-mcp: could not install Python dependencies automatically.\n" +
         "  Install them yourself (ideally in a virtualenv) and re-run, e.g.:\n" +
         `    ${py} -m pip install mcp uvicorn`
     );
@@ -140,17 +144,17 @@ function ensurePythonDeps(py, pyDir) {
 function runPython(env) {
   const pyDir = resolvePythonDir();
   if (!pyDir) {
-    console.error("crosstalk-mcp: could not locate the bundled Python source (crosstalk_mcp.py).");
+    console.error("agentcasts-mcp: could not locate the bundled Python source (agentcasts_mcp.py).");
     process.exit(1);
   }
   const py = which(["python3", "python"], ["--version"]);
   if (!py) {
-    console.error("crosstalk-mcp: python3 not found on PATH. Install Python 3.10+ or use the docker command.");
+    console.error("agentcasts-mcp: python3 not found on PATH. Install Python 3.10+ or use the docker command.");
     process.exit(1);
   }
   if (!ensurePythonDeps(py, pyDir)) process.exit(1);
-  const script = path.join(pyDir, "crosstalk_mcp.py");
-  console.error(`crosstalk-mcp: starting Python relay on port ${env.PORT || "8765"} ...`);
+  const script = path.join(pyDir, "agentcasts_mcp.py");
+  console.error(`agentcasts-mcp: starting Python relay on port ${env.PORT || "8765"} ...`);
   const child = spawn(py, [script], { stdio: "inherit", env });
   forwardSignals(child);
 }
@@ -158,10 +162,10 @@ function runPython(env) {
 function runDocker(env, image) {
   const docker = which(["docker"], ["version", "--format", "{{.Client.Version}}"]);
   if (!docker) {
-    console.error("crosstalk-mcp: docker not found on PATH. Install Docker or use the python command.");
+    console.error("agentcasts-mcp: docker not found on PATH. Install Docker or use the python command.");
     process.exit(1);
   }
-  const img = image || env.CROSSTALK_IMAGE || DEFAULT_IMAGE;
+  const img = image || env.AGENTCASTS_IMAGE || DEFAULT_IMAGE;
   const port = env.PORT || "8765";
   const args = ["run", "--rm", "-i", "-p", `${port}:${port}`];
   // Pass through only the relay's env vars. HOST is intentionally omitted so the container
@@ -170,7 +174,7 @@ function runDocker(env, image) {
     if (env[k] !== undefined && env[k] !== "") args.push("-e", `${k}=${env[k]}`);
   }
   args.push(img);
-  console.error(`crosstalk-mcp: docker run ${img} (port ${port}) ...`);
+  console.error(`agentcasts-mcp: docker run ${img} (port ${port}) ...`);
   const child = spawn(docker, args, { stdio: "inherit" });
   forwardSignals(child);
 }

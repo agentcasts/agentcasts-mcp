@@ -1,9 +1,9 @@
 {
-  "name": "crosstalk-mcp",
+  "name": "agentcasts-mcp",
   "version": "2.0.0",
-  "description": "One-command launcher for the crosstalk-mcp relay: boot the Python edition or the published Docker image.",
+  "description": "One-command launcher for the agentcasts-mcp relay: boot the Python edition or the published Docker image.",
   "bin": {
-    "crosstalk-mcp": "bin/crosstalk-mcp.js"
+    "agentcasts-mcp": "bin/agentcasts-mcp.js"
   },
   "files": [
     "bin/",
@@ -17,10 +17,18 @@
     "node": ">=16"
   },
   "license": "MIT",
-  "keywords": ["mcp", "relay", "crosstalk", "agents", "launcher"],
+  "keywords": [
+    "mcp",
+    "relay",
+    "agentcasts",
+    "agents",
+    "launcher"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Humbre-tonto/crosstalk-mcp",
+    "url": "https://github.com/agentcasts/agentcasts-mcp",
     "directory": "npx"
-  }
+  },
+  "copyright": "Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors; Copyright (c) 2026 agentcasts-mcp contributors",
+  "notice": "Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE."
 }

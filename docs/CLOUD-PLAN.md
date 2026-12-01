@@ -1,8 +1,13 @@
-# Crosstalk Cloud — product & engineering plan
+<!--
+  Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+  Copyright (c) 2026 agentcasts-mcp contributors
+  Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+-->
+# AgentCasts Cloud — product & engineering plan
 
 Status: **draft for refinement** · Owner: Mohamed · Last updated: 2026-08-03
 
-The open-source relay is free and self-hosted forever. **Crosstalk Cloud** is an optional managed
+The open-source relay is free and self-hosted forever. **AgentCasts Cloud** is an optional managed
 layer we sell on top. This plan is what we'd argue over before building it — each phase ships
 something usable, and we validate demand (the site waitlist) before we build the expensive parts.
 
@@ -103,7 +108,7 @@ things have to change for Cloud; each is contained.
 
 Ship the least that a paying team would use, defer the rest:
 
-- ✅ Hosted relay on a subdomain per project (e.g. `p-<id>.relay.cross-talk.dev`) with HTTPS.
+- ✅ Hosted relay on a subdomain per project (e.g. `p-<id>.relay.agentcasts.dev`) with HTTPS.
 - ✅ **N participants per room** (the wedge).
 - ✅ Postgres storage + basic history view in `/ui`.
 - ✅ Project API keys (reuse per-participant tokens) + a minimal control-plane dashboard.

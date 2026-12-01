@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+# Copyright (c) 2026 agentcasts-mcp contributors
+# Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
 name: ci (python)
 
 on:
@@ -33,12 +36,12 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Import check (catches FastMCP API mismatches)
-        run: python -c "import crosstalk_mcp; print('import OK')"
+        run: python -c "import agentcasts_mcp; print('import OK')"
 
       - name: Smoke test (boot server + REST round-trip)
         run: |
           export PORT=8765   # no RELAY_TOKEN -> open, fine for CI
-          python crosstalk_mcp.py > server.log 2>&1 &
+          python agentcasts_mcp.py > server.log 2>&1 &
           PID=$!
           up=""
           for i in $(seq 1 30); do

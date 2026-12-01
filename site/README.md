@@ -1,6 +1,11 @@
-# cross-talk.dev — marketing site
+<!--
+  Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+  Copyright (c) 2026 agentcasts-mcp contributors
+  Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+-->
+# agentcasts.dev — marketing site
 
-Static single-page landing site for Crosstalk. No build step — plain HTML/CSS/JS in `index.html`.
+Static single-page landing site for AgentCasts. No build step — plain HTML/CSS/JS in `index.html`.
 
 ## Deploy (Cloudflare Pages)
 
@@ -11,7 +16,7 @@ Connected to this GitHub repo:
 - **Build command:** *(empty)*
 - **Build output directory:** `site`
 
-Every push to `main` redeploys. Custom domain `cross-talk.dev` is attached in the Pages project's
+Every push to `main` redeploys. Custom domain `agentcasts.dev` is attached in the Pages project's
 **Custom domains** tab (DNS is automatic when the domain is registered in the same Cloudflare account).
 
 ## Analytics (PostHog)

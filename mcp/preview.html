@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+  Copyright (c) 2026 agentcasts-mcp contributors
+  Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+-->
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -516,7 +522,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 </script>
     <style>
         /* ================================================================
-           CROSSTALK RELAY — DESIGN SYSTEM
+           AGENTCASTS RELAY — DESIGN SYSTEM
            Hand-crafted tokens + component classes (no utility framework).
            Light, calm, premium: gray chrome around a white content well.
            ================================================================ */
@@ -2299,18 +2305,18 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         // as the real UI never clobbers a real user's stored identity or read cursors.
         try {
             // A stable agent_session_id makes the preview's "current session" easy to inspect.
-            sessionStorage.setItem('crosstalk_agent_session', 'ui-demo');
+            sessionStorage.setItem('agentcasts_agent_session', 'ui-demo');
             // The preview logs in as the admin participant by default.
-            if (!localStorage.getItem('crosstalk_token')) {
-                localStorage.setItem('crosstalk_token', 'demo-admin');
+            if (!localStorage.getItem('agentcasts_token')) {
+                localStorage.setItem('agentcasts_token', 'demo-admin');
             }
-            if (!localStorage.getItem('crosstalk_identity')) {
-                localStorage.setItem('crosstalk_identity', JSON.stringify({
+            if (!localStorage.getItem('agentcasts_identity')) {
+                localStorage.setItem('agentcasts_identity', JSON.stringify({
                     id: 'admin', display_name: 'Admin', kind: 'human', side: null
                 }));
             }
-            if (!localStorage.getItem('crosstalk_last_read_count')) {
-                localStorage.setItem('crosstalk_last_read_count', JSON.stringify({
+            if (!localStorage.getItem('agentcasts_last_read_count')) {
+                localStorage.setItem('agentcasts_last_read_count', JSON.stringify({
                     general: 9, 'project-alpha': 2, 'design-review': 2, 'random-ideas': 0
                 }));
             }
@@ -2788,7 +2794,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         let channelFilterQuery = '';
         let collapsedChannelGroups = {};
         try {
-            collapsedChannelGroups = JSON.parse(localStorage.getItem('crosstalk_collapsed_channel_groups') || '{}') || {};
+            collapsedChannelGroups = JSON.parse(localStorage.getItem('agentcasts_collapsed_channel_groups') || '{}') || {};
         } catch (e) { collapsedChannelGroups = {}; }
         let channelMenuTarget = null;
         let channelMenuEl = null;
@@ -2796,7 +2802,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         // Unread read-cursors per channel
         let lastReadCountMap = {};
         try {
-            const storedCount = localStorage.getItem('crosstalk_last_read_count');
+            const storedCount = localStorage.getItem('agentcasts_last_read_count');
             if (storedCount) lastReadCountMap = JSON.parse(storedCount);
         } catch (e) {
             console.error("Failed to parse lastReadCountMap", e);
@@ -2805,7 +2811,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         // Channel access codes are kept in this browser only (the relay stores a hash).
         let channelCodes = {};
         try {
-            channelCodes = JSON.parse(localStorage.getItem('crosstalk_channel_codes') || '{}') || {};
+            channelCodes = JSON.parse(localStorage.getItem('agentcasts_channel_codes') || '{}') || {};
         } catch (e) {
             console.error("Failed to parse channelCodes", e);
             channelCodes = {};
@@ -2920,12 +2926,12 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         }
 
         function saveLastReadCount() {
-            localStorage.setItem('crosstalk_last_read_count', JSON.stringify(lastReadCountMap));
+            localStorage.setItem('agentcasts_last_read_count', JSON.stringify(lastReadCountMap));
         }
 
         // ----- channel access codes (6 chars, minted at creation) -----
         function saveChannelCodes() {
-            try { localStorage.setItem('crosstalk_channel_codes', JSON.stringify(channelCodes)); } catch (e) {}
+            try { localStorage.setItem('agentcasts_channel_codes', JSON.stringify(channelCodes)); } catch (e) {}
         }
         function getChannelCode(channel) { return channelCodes[channel] || ''; }
         function setChannelCode(channel, code) {
@@ -2946,7 +2952,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         // ----- fetch wrapper (token / 401 / 403 handling) -----
         async function customFetch(url, options = {}) {
             if (!options.headers) options.headers = {};
-            const token = localStorage.getItem('crosstalk_token');
+            const token = localStorage.getItem('agentcasts_token');
             if (token) options.headers['Authorization'] = `Bearer ${token}`;
             try {
                 const response = await fetch(url, options);
@@ -2991,10 +2997,10 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         // ----- identity / login -----
         function getAgentSessionId() {
             let sid = '';
-            try { sid = sessionStorage.getItem('crosstalk_agent_session') || ''; } catch (e) {}
+            try { sid = sessionStorage.getItem('agentcasts_agent_session') || ''; } catch (e) {}
             if (!sid) {
                 sid = 'ui-' + Math.random().toString(16).slice(2, 8);
-                try { sessionStorage.setItem('crosstalk_agent_session', sid); } catch (e) {}
+                try { sessionStorage.setItem('agentcasts_agent_session', sid); } catch (e) {}
             }
             return sid;
         }
@@ -3018,11 +3024,11 @@ if(__exports != exports)module.exports = exports;return module.exports}));
             };
             updateIdentityUI();
             // Useful for debugging which agent_session_id this browser tab will send.
-            console.info(`[crosstalk] agent_session_id=${identity.agent_session_id} participant=${identity.participant_id} sender=${identity.sender}`);
+            console.info(`[agentcasts] agent_session_id=${identity.agent_session_id} participant=${identity.participant_id} sender=${identity.sender}`);
         }
 
         async function resolveIdentity() {
-            const token = localStorage.getItem('crosstalk_token') || '';
+            const token = localStorage.getItem('agentcasts_token') || '';
             try {
                 const response = await customFetch('/api/me');
                 if (!response || !response.ok) return false;
@@ -3055,7 +3061,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
             document.getElementById('modalAgentSession').innerText = identity.agent_session_id || '—';
             document.getElementById('identityCalloutName').innerText =
                 `${identity.display_name} (${identity.participant_id})`;
-            document.getElementById('modalToken').value = localStorage.getItem('crosstalk_token') || '';
+            document.getElementById('modalToken').value = localStorage.getItem('agentcasts_token') || '';
         }
 
         function openIdentityModal(opts = {}) {
@@ -3074,8 +3080,8 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 
         async function saveIdentity() {
             const token = document.getElementById('modalToken').value.trim();
-            if (token) localStorage.setItem('crosstalk_token', token);
-            else localStorage.removeItem('crosstalk_token');
+            if (token) localStorage.setItem('agentcasts_token', token);
+            else localStorage.removeItem('agentcasts_token');
 
             const ok = await resolveIdentity();
             if (!ok) {
@@ -3188,7 +3194,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
         function toggleChannelGroup(groupId) {
             collapsedChannelGroups[groupId] = !collapsedChannelGroups[groupId];
             try {
-                localStorage.setItem('crosstalk_collapsed_channel_groups', JSON.stringify(collapsedChannelGroups));
+                localStorage.setItem('agentcasts_collapsed_channel_groups', JSON.stringify(collapsedChannelGroups));
             } catch (e) {}
             renderChannels(lastFetchedChannels);
         }
@@ -3696,7 +3702,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
                 kind: identity.kind,
                 side: identity.side || ''
             });
-            const token = localStorage.getItem('crosstalk_token');
+            const token = localStorage.getItem('agentcasts_token');
             if (token) params.append('token', token);
 
             sseSource = new EventSource(`/api/rooms/${currentChannel}/stream?${params.toString()}`);
@@ -5527,7 +5533,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
                 // The mock replaces customFetch, so the token-adding wrapper is bypassed;
                 // fall back to the token the UI stored during login.
                 if (!auth) {
-                    const stored = localStorage.getItem('crosstalk_token');
+                    const stored = localStorage.getItem('agentcasts_token');
                     if (stored) auth = 'Bearer ' + stored;
                 }
                 if (auth.startsWith('Bearer ')) return auth.slice(7).trim();

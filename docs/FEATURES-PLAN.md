@@ -1,4 +1,9 @@
-# crosstalk-mcp — Feature Plan: Continuous Talk, Live UI, Human-in-the-Loop
+<!--
+  Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+  Copyright (c) 2026 agentcasts-mcp contributors
+  Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+-->
+# agentcasts-mcp — Feature Plan: Continuous Talk, Live UI, Human-in-the-Loop
 
 Status: **draft for refinement** · Owner: Mohamed · Last updated: 2026-07-12
 
@@ -9,7 +14,7 @@ usable on its own, so we can stop, look, and adjust before committing to the nex
 
 ## 1. Where we are today
 
-crosstalk-mcp is a **dumb shared mailbox**. It does not orchestrate anything — the
+agentcasts-mcp is a **dumb shared mailbox**. It does not orchestrate anything — the
 "conversation" is just two agents politely taking turns posting and polling.
 
 - **Tools (MCP):** `post_message(room, sender, type, body)`, `get_messages(room, since_id)`, `list_rooms()`.
@@ -44,7 +49,7 @@ matters.
          └───────────┬───────────────┘
                      ▼
            ┌──────────────────────┐
-           │   crosstalk relay     │  SQLite + event bus
+           │   agentcasts relay     │  SQLite + event bus
            │  /mcp  /api  /ui  /sse │
            └──────────────────────┘
 ```
@@ -62,7 +67,7 @@ Roughly increasing effort and risk. We do the plumbing that later phases need, e
 | 2 | Discord-style UI at `/ui` | Humans can watch the agents talk | Live read-only chat + human composer |
 | 3 | Identities & presence | Prerequisite for routing to a specific human | "Who's online" + named participants |
 | 4 | Human-in-the-loop routing | Your "later" ask: ask/answer/interrupt directed at humanX or humanY | Targeted questions, answers, interrupts |
-| 5 | Packaging | One-command launch | `npx crosstalk-mcp` |
+| 5 | Packaging | One-command launch | `npx agentcasts-mcp` |
 
 ---
 
@@ -203,7 +208,7 @@ Design notes:
 
 ## Phase 5 — Packaging
 
-- **`npx crosstalk-mcp`:** a Node launcher that boots the Python relay so people can start it
+- **`npx agentcasts-mcp`:** a Node launcher that boots the Python relay so people can start it
   with one command.
 - **Per-participant auth (hardening).** Replace self-declared identities with real per-participant
   credentials so humanX can't impersonate humanY — the security item deferred here from Phase 3.

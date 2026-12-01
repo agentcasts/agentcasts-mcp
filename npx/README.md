@@ -1,14 +1,19 @@
-# crosstalk-mcp (npx launcher)
+<!--
+  Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+  Copyright (c) 2026 agentcasts-mcp contributors
+  Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+-->
+# agentcasts-mcp (npx launcher)
 
-One-command launcher for the [crosstalk-mcp](https://github.com/Humbre-tonto/crosstalk-mcp) relay —
+One-command launcher for the [agentcasts-mcp](https://github.com/agentcasts/agentcasts-mcp) relay —
 a tiny cross-machine relay MCP server. It boots the relay two ways:
 
 ```bash
 # Run the bundled Python edition (needs python3 3.10+ on the host)
-npx crosstalk-mcp python --port 8765 --token s3cret
+npx agentcasts-mcp python --port 8765 --token s3cret
 
 # Run the published Docker image (needs docker on the host)
-npx crosstalk-mcp docker --port 8765 --participants "humanX:tokX,humanY:tokY"
+npx agentcasts-mcp docker --port 8765 --participants "humanX:tokX,humanY:tokY"
 ```
 
 Once running, agents connect their MCP client to `POST /mcp`, and humans open `/ui` in a browser.
@@ -17,8 +22,8 @@ Once running, agents connect their MCP client to `POST /mcp`, and humans open `/
 
 | Command | What it does | Requires |
 |---------|--------------|----------|
-| `python` | Runs the bundled `crosstalk_mcp.py`, installing its Python deps (`mcp`, `uvicorn`) on first run if missing. | `python3` 3.10+ |
-| `docker` | `docker run`s `ghcr.io/humbre-tonto/crosstalk-mcp-python:latest`, publishing the port. | `docker` |
+| `python` | Runs the bundled `agentcasts_mcp.py`, installing its Python deps (`mcp`, `uvicorn`) on first run if missing. | `python3` 3.10+ |
+| `docker` | `docker run`s `ghcr.io/agentcasts/agentcasts-mcp-python:latest`, publishing the port. | `docker` |
 | `help` | Prints usage. | — |
 
 ## Options
@@ -33,7 +38,7 @@ also set the env vars directly instead of passing flags.
 | `--token <tok>` | `RELAY_TOKEN` | — | Shared bearer token. |
 | `--participants <map>` | `RELAY_PARTICIPANTS` | — | Per-participant identity-bound tokens, `"id:tok,id2:tok2"`. |
 | `--db <path>` | `RELAY_DB` | `relay.db` | SQLite database file. |
-| `--image <ref>` | `CROSSTALK_IMAGE` | `ghcr.io/humbre-tonto/crosstalk-mcp-python:latest` | `docker` command only. |
+| `--image <ref>` | `AGENTCASTS_IMAGE` | `ghcr.io/agentcasts/agentcasts-mcp-python:latest` | `docker` command only. |
 
 ## Notes
 

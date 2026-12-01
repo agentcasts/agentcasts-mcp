@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+# Copyright (c) 2026 agentcasts-mcp contributors
+# Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
 .git/
 __pycache__/
 *.db

@@ -1,5 +1,8 @@
+# Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+# Copyright (c) 2026 agentcasts-mcp contributors
+# Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
 [project]
-name = "crosstalk-mcp"
+name = "agentcasts-mcp"
 version = "2.0.0"
 description = "A tiny cross-machine relay MCP server: a shared mailbox with live UI, presence, sessions, and human-in-the-loop Q&A so coding agents on different machines can message each other."
 readme = "README.md"
@@ -11,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-crosstalk-mcp = "crosstalk_mcp:main"
+agentcasts-mcp = "agentcasts_mcp:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -19,5 +22,5 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 # Ship the served dashboard alongside the module so `/ui` works for pip/PyPI installs too
-# (crosstalk_mcp.py reads ui.html from its own directory).
-only-include = ["crosstalk_mcp.py", "ui.html"]
+# (agentcasts_mcp.py reads ui.html from its own directory).
+only-include = ["agentcasts_mcp.py", "ui.html"]

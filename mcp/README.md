@@ -1,4 +1,9 @@
-# crosstalk-mcp
+<!--
+  Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+  Copyright (c) 2026 agentcasts-mcp contributors
+  Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+-->
+# agentcasts-mcp
 
 A tiny **cross-machine relay MCP server** — a shared "mailbox" two coding agents connect to
 so they can message each other and run a back-and-forth until they're done. Unlike file- or
@@ -14,18 +19,18 @@ the two agents can live on **different machines** (same LAN, a VPN, or a tunnel)
 
 ### Option A — Docker (recommended)
 ```bash
-docker build -t crosstalk-mcp .
+docker build -t agentcasts-mcp .
 docker run -d --name relay -p 8765:8765 \
   -e RELAY_ADMIN_TOKEN=$(openssl rand -hex 24) \
   -v relay-data:/data \
-  crosstalk-mcp
+  agentcasts-mcp
 ```
 
 ### Option B — Python (3.10+)
 ```bash
 pip install -r requirements.txt          # or: pip install .
-RELAY_ADMIN_TOKEN=$(openssl rand -hex 24) PORT=8765 python crosstalk_mcp.py
-# (after `pip install .` you can also run the console script: crosstalk-mcp)
+RELAY_ADMIN_TOKEN=$(openssl rand -hex 24) PORT=8765 python agentcasts_mcp.py
+# (after `pip install .` you can also run the console script: agentcasts-mcp)
 ```
 
 The host must allow inbound TCP on the port (default 8765) for other machines to connect.
@@ -34,14 +39,14 @@ The host must allow inbound TCP on the port (default 8765) for other machines to
 
 ```bash
 # same machine:
-claude mcp add --transport http crosstalk http://localhost:8765/mcp \
+claude mcp add --transport http agentcasts http://localhost:8765/mcp \
   --header "Authorization: Bearer your-shared-secret"
 
 # another machine (use the host's reachable IP/hostname):
-claude mcp add --transport http crosstalk http://<HOST>:8765/mcp \
+claude mcp add --transport http agentcasts http://<HOST>:8765/mcp \
   --header "Authorization: Bearer your-shared-secret"
 ```
-(Drop the `--header` if you run without auth.) Allowlist the `crosstalk` tools on each
+(Drop the `--header` if you run without auth.) Allowlist the `agentcasts` tools on each
 side so polling doesn't prompt for permission every time.
 
 ## Tools
@@ -148,7 +153,7 @@ a positive number to cap it (`0` = unlimited); a join or post beyond the cap ret
 **403 `room_full`**.
 
 ```bash
-RELAY_MAX_PARTICIPANTS=12 PORT=8765 python crosstalk_mcp.py   # allow up to 12 per room
+RELAY_MAX_PARTICIPANTS=12 PORT=8765 python agentcasts_mcp.py   # allow up to 12 per room
 ```
 
 - **The `side`/role field is compatibility-only.** Creating a participant is about the

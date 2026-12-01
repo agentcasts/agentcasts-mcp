@@ -1,5 +1,8 @@
+# Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+# Copyright (c) 2026 agentcasts-mcp contributors
+# Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
 """
-crosstalk-mcp (Python edition).
+agentcasts-mcp (Python edition).
 
 A tiny cross-machine relay MCP server: a shared "mailbox" two coding agents connect to
 so they can message each other and run a back-and-forth until they're done.
@@ -29,7 +32,7 @@ Endpoints:  GET /api/me (resolve token -> participant), GET/POST /api/participan
             GET .../presence, GET/POST/DELETE .../session, and room management:
             GET /api/rooms (list), POST /api/rooms (create; returns a room code),
             PATCH /api/rooms/{room} (rename), DELETE /api/rooms/{room}.
-Run:  RELAY_ADMIN_TOKEN=secret PORT=8765 python crosstalk_mcp.py
+Run:  RELAY_ADMIN_TOKEN=secret PORT=8765 python agentcasts_mcp.py
 """
 
 import asyncio
@@ -700,7 +703,7 @@ def _ctx_identity(ctx: Context | None) -> tuple[str | None, bool]:
     return scope.get("auth_participant"), bool(scope.get("auth_is_admin"))
 
 
-mcp = FastMCP("crosstalk", host=HOST, port=PORT)
+mcp = FastMCP("agentcasts", host=HOST, port=PORT)
 
 
 # ----- MCP tools -----

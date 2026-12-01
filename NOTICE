@@ -1,0 +1,31 @@
+agentcasts-mcp
+===============
+
+Copyright (c) 2026 agentcasts-mcp contributors
+
+This repository is derived from crosstalk-mcp:
+
+  https://github.com/Humbre-tonto/crosstalk-mcp
+
+The upstream project is Copyright (c) 2026 Mohamed Hossam el-din and
+crosstalk-mcp contributors and is distributed under the MIT License.
+
+Modifications in this repository are Copyright (c) 2026 agentcasts-mcp
+contributors and include, among other changes:
+
+  * Rebranding the project, package names, runtime names, UI, documentation,
+    site metadata, CI, Docker image names, and release assets from
+    crosstalk-mcp to agentcasts-mcp.
+  * Reorganizing the Python runtime under mcp/ and the npx launcher under npx/.
+  * Updating the room-based dashboard, member identity display, MCP endpoint
+    details, room management, and generated preview.
+  * Refreshing the documentation, marketing site, workflows, and bundled
+    runtime artifacts.
+  * Removing the Java edition from this repository.
+
+All text source files carry a short copyright, source, and modification
+notice at the top. Binary assets such as site/og.png carry equivalent copyright, source, and
+modification metadata in PNG tEXt chunks.
+
+Both the upstream code and this modified distribution are licensed under the
+MIT License. See LICENSE for the full license text.

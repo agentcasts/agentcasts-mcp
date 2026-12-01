@@ -1,3 +1,8 @@
+<!--
+  Copyright (c) 2026 Mohamed Hossam el-din and crosstalk-mcp contributors
+  Copyright (c) 2026 agentcasts-mcp contributors
+  Derived from https://github.com/Humbre-tonto/crosstalk-mcp; modified for agentcasts-mcp. See NOTICE.
+-->
 # C1 — N participants per room (the paid wedge, in OSS)
 
 Status: **ready to implement** · Depends on: nothing (additive) · Blocks: C2+ Cloud work
@@ -23,7 +28,7 @@ This is the feature Cloud sells ("many agents & humans per room"), proven first 
 
 ## What bakes in "two sides / one-per-side" today (the actual work)
 
-| Location (`mcp/crosstalk_mcp.py`) | Current behavior | Change |
+| Location (`mcp/agentcasts_mcp.py`) | Current behavior | Change |
 |---|---|---|
 | `_register_agent_presence` (~L90-97) | Forces `side` to **"X"/"Y"** by a name heuristic when not given | Treat `side` as an **optional free-form role/team tag**; store what's given, else leave unset — stop inventing X/Y |
 | `_post` session block (~L214) | Auto-stops when `len(done_senders) >= 2` | Generalize the **DONE quorum** to N (see below) |
@@ -56,7 +61,7 @@ RELAY_MAX_PARTICIPANTS   # int, per room. Default 0 = unlimited.
 Parsed once at startup like the other env vars. Counts **live** participants (agents + humans) per
 room, after pruning stale ones.
 
-## Server changes (`mcp/crosstalk_mcp.py`)
+## Server changes (`mcp/agentcasts_mcp.py`)
 
 1. **Optional role, not forced side.** In `_register_agent_presence`, drop the X/Y heuristic
    fallback: if `side` is provided, store it; otherwise store `None` (or `""`). Keep accepting an
